@@ -1,0 +1,17 @@
+[package]
+name = "italodevjs/itdv"
+version = "0.1.0"
+description = "Professional avatar customization platform for Roblox"
+license = "MIT"
+authors = ["italodevjs"]
+realm = "shared"
+
+[dependencies]
+Fusion = "evaera/fusion@0.3.0"
+OnyxUI = "imavafe/onyxui@0.1.0"
+Signal = "stravant/signal@1.3.0"
+HumanoidDescriber = "imavafe/humanoiddescriber@1.0.0"
+EnumSerDes = "imavafe/enumserdes@1.0.0"
+Sift = "cxmeel/sift@0.0.7"
+ColorUtils = "imavafe/colorutils@1.0.0"
+Future = "evaera/future@0.2.5"
