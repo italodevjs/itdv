@@ -1,187 +1,35 @@
-# ITDV - Item Catalog for Roblox
+# Rodrigo Chung — Curso de Hipnose 🌀
 
-Uma plataforma profissional e moderna de customização de avatares do Roblox, construída em Lua/Luau com arquitetura robusta, interface polida e zero bugs.
+Landing page de divulgação do curso de hipnose do **Rodrigo Chung**.
 
-## 🎯 Características Principais
+Site de página única (single-page), roxo, com redemoinho hipnótico animado, feito
+em HTML/CSS/JavaScript puro — sem dependências, sem build. É só abrir e usar.
 
-- **Autenticação Integrada**: Sistema seguro de gerenciamento de perfis e avatares salvos
-- **Catálogo Completo**: Suporte para todas as categorias de itens do Roblox
-- **Visualizador 3D**: Preview em tempo real com rotação e zoom
-- **Editor Avançado**: Drag-and-drop para equipar/desequipar itens
-- **Busca Inteligente**: Filtros por categoria, preço, tipo e ordenação
-- **Temas Personalizáveis**: Dark/Light com paleta de cores configurável
-- **Dashboard Admin**: Gerenciamento de itens em destaque e moderação
-- **Sistema de Monetização**: Rastreamento de vendas UGC e comissões
+## 🚀 Como usar
 
-## 📦 Estrutura do Projeto
+Abra o arquivo `index.html` no navegador. Só isso.
 
-```
-itdv/
-├── src/
-│   ├── Shared/              # Código compartilhado (Client + Server)
-│   │   ├── Constants/       # Constantes e enums
-│   │   ├── Types/           # Definições de tipos
-│   │   ├── Utils/           # Funções utilitárias
-│   │   └── Validators/      # Validadores de dados
-│   ├── Client/              # Código do lado do cliente
-│   │   ├── API/             # Interface pública do cliente
-│   │   ├── UI/              # Componentes de interface
-│   │   │   ├── Components/  # Componentes reutilizáveis
-│   │   │   ├── Screens/     # Telas principais
-│   │   │   ├── Themes/      # Temas visuais
-│   │   │   └── States/      # Estados Fusion
-│   │   ├── Avatar/          # Gerenciamento de avatar
-│   │   ├── Services/        # Serviços do cliente
-│   │   └── Managers/        # Gerenciadores de funcionalidades
-│   └── Server/              # Código do lado do servidor
-│       ├── API/             # Interface pública do servidor
-│       ├── Services/        # Serviços do servidor
-│       ├── Database/        # Persistência de dados
-│       └── Managers/        # Gerenciadores de funcionalidades
-├── docs/                    # Documentação
-├── examples/                # Exemplos de uso
-└── wally.toml              # Dependências Wally
-```
+Para colocar no ar, é só subir o `index.html` em qualquer hospedagem de site
+estático:
 
-## 🚀 Início Rápido
+- **Vercel** — arraste a pasta ou conecte o repositório
+- **Netlify** — arraste a pasta em netlify.com/drop
+- **GitHub Pages** — ative o Pages nas configurações do repositório
 
-### Instalação via Wally
+## ✨ O que tem no site
 
-```toml
-[dependencies]
-itdv = "italodevjs/itdv@0.1.0"
-```
+- Redemoinho hipnótico animado no fundo (canvas) e espirais girando no topo
+- Seção do curso e os 12 módulos
+- Sobre o Rodrigo Chung
+- Depoimentos de alunos
+- Tabela de investimento (3 planos)
+- Perguntas frequentes (FAQ)
+- Formulário de inscrição (demo — captura o e-mail no front)
 
-### Uso Básico
+## 🎨 Personalizar
 
-**Server:**
-```lua
-local ITDV = require(game.ServerScriptService.Packages.itdv)
+As cores ficam no topo do `index.html`, dentro de `:root` (variáveis CSS).
+Textos, preços e depoimentos estão direto no HTML, fáceis de editar.
 
-ITDV:Configure({
-    Theme = "dark",
-    DataStoreEnabled = true,
-    AvatarSavingAllowed = true,
-    Limits = {
-        Accessories = 10,
-    },
-})
-
-ITDV:Start()
-```
-
-**Client:**
-```lua
-local ITDV = require(game.Players.LocalPlayer.PlayerScripts.Packages.itdv)
-
-ITDV:Configure({
-    Theme = "dark",
-})
-
-ITDV:Start()
-
--- Alternar interface
-ITDV:ToggleOpen()
-```
-
-## 🏗️ Arquitetura
-
-### Padrões Utilizados
-
-- **Fusion**: Reatividade e gerenciamento de estado
-- **OnyxUI**: Sistema de componentes de UI
-- **Signal**: Padrão de eventos
-- **Bootloader**: Inicialização modular
-
-### Fluxo de Dados
-
-```
-User Input → UI Component → State (Fusion) → Service → Server → DataStore
-```
-
-## 🎨 Temas
-
-ITDV suporta temas personalizáveis com controle total sobre cores, tipografia e espaçamento.
-
-### Temas Pré-configurados
-
-- **Dark**: Tema escuro otimizado para sessões longas
-- **Light**: Tema claro para ambientes bem iluminados
-
-### Customização
-
-```lua
-local CustomTheme = {
-    Colors = {
-        Primary = Color3.fromRGB(100, 150, 255),
-        Secondary = Color3.fromRGB(200, 100, 255),
-        -- ... mais cores
-    },
-    Font = {
-        Body = "rbxasset://fonts/families/Montserrat.json",
-        Heading = "rbxasset://fonts/families/Montserrat.json",
-    },
-    -- ... mais configurações
-}
-
-ITDV:Configure({ Theme = CustomTheme })
-```
-
-## 📊 Sistema de Dados
-
-### Persistência
-
-- **DataStore**: Salva avatares e preferências do usuário
-- **Cache Local**: Melhora performance com cache em memória
-- **Sincronização**: Sincronização automática entre cliente e servidor
-
-### Estrutura de Avatar
-
-```lua
-{
-    Accessories = { ... },
-    Clothing = { ... },
-    BodyParts = { ... },
-    Scales = {
-        Head = 1.0,
-        Torso = 1.0,
-        LeftArm = 1.0,
-        RightArm = 1.0,
-        LeftLeg = 1.0,
-        RightLeg = 1.0,
-    },
-    Colors = { ... },
-}
-```
-
-## 🔒 Segurança
-
-- Validação de todos os dados no servidor
-- Proteção contra exploits de escala
-- Limite de acessórios configurável
-- Verificação de propriedade de itens
-
-## 📝 Documentação Completa
-
-Veja a pasta `docs/` para documentação detalhada sobre:
-
-- [API Reference](docs/api.md)
-- [Customização](docs/customization.md)
-- [Exemplos](docs/examples.md)
-- [Troubleshooting](docs/troubleshooting.md)
-
-## 🤝 Contribuindo
-
-Contribuições são bem-vindas! Por favor, leia [CONTRIBUTING.md](CONTRIBUTING.md) para detalhes.
-
-## 📄 Licença
-
-MIT License - veja [LICENSE](LICENSE) para detalhes.
-
-## 🙏 Créditos
-
-Construído sobre os fundamentos do Avalog, completamente refatorado e melhorado para oferecer a melhor experiência em customização de avatares Roblox.
-
----
-
-**ITDV** - Transformando a forma como os jogadores customizam seus avatares no Roblox.
+> Os depoimentos, números e preços são exemplos para demonstração — troque pelos
+> dados reais antes de publicar.

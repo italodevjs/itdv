@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rodrigo Chung — Domine a Mente com Hipnose</title>
+<meta name="description" content="O curso de hipnose do Rodrigo Chung. Aprenda a induzir transe, reprogramar a mente e transformar vidas. Do zero ao hipnólogo." />
+<meta property="og:title" content="Rodrigo Chung — Domine a Mente com Hipnose" />
+<meta property="og:description" content="Entre no redemoinho. Aprenda hipnose de verdade, do zero ao avançado." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg:        #08040f;
+    --bg-2:      #120826;
+    --purple:    #8b3dff;
+    --purple-2:  #b06bff;
+    --purple-3:  #d9a8ff;
+    --magenta:   #e83bd0;
+    --glow:      #a25cff;
+    --text:      #f3ecff;
+    --muted:     #b9a8d6;
+    --card:      rgba(139, 61, 255, 0.06);
+    --card-brd:  rgba(178, 107, 255, 0.22);
+    --max:       1140px;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    font-family:'Sora', system-ui, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    overflow-x:hidden;
+    line-height:1.6;
+  }
+  h1,h2,h3,.brand { font-family:'Unbounded','Sora',sans-serif; letter-spacing:-0.5px; }
+  a { color:inherit; text-decoration:none; }
+  img { max-width:100%; }
+
+  /* ---------- Fundo redemoinho global ---------- */
+  #vortex {
+    position:fixed; inset:0; width:100%; height:100%;
+    z-index:-2; display:block;
+  }
+  .bg-glow {
+    position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(60% 50% at 50% 0%, rgba(139,61,255,0.28), transparent 70%),
+      radial-gradient(50% 60% at 85% 20%, rgba(232,59,208,0.16), transparent 70%),
+      radial-gradient(60% 60% at 10% 80%, rgba(139,61,255,0.14), transparent 70%);
+  }
+
+  .wrap { max-width:var(--max); margin:0 auto; padding:0 24px; }
+
+  /* ---------- Nav ---------- */
+  header {
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(14px);
+    background:linear-gradient(180deg, rgba(8,4,15,0.85), rgba(8,4,15,0.35));
+    border-bottom:1px solid var(--card-brd);
+  }
+  .nav { display:flex; align-items:center; justify-content:space-between; height:70px; }
+  .brand { display:flex; align-items:center; gap:12px; font-weight:800; font-size:1.15rem; }
+  .brand .spiral-mini {
+    width:34px; height:34px; border-radius:50%;
+    background:conic-gradient(from 0deg, var(--purple), var(--magenta), var(--purple-2), var(--purple), var(--magenta));
+    animation:spin 6s linear infinite;
+    box-shadow:0 0 18px var(--glow);
+    -webkit-mask:radial-gradient(circle, transparent 22%, #000 24%, #000 40%, transparent 42%, transparent 55%, #000 57%);
+            mask:radial-gradient(circle, transparent 22%, #000 24%, #000 40%, transparent 42%, transparent 55%, #000 57%);
+  }
+  nav.links { display:flex; gap:28px; align-items:center; }
+  nav.links a { color:var(--muted); font-size:0.95rem; transition:color .2s; }
+  nav.links a:hover { color:var(--text); }
+  .nav-cta {
+    padding:10px 20px; border-radius:100px; font-weight:600; font-size:0.9rem;
+    background:linear-gradient(135deg, var(--purple), var(--magenta));
+    box-shadow:0 0 20px rgba(162,92,255,0.5);
+    transition:transform .2s, box-shadow .2s;
+  }
+  .nav-cta:hover { transform:translateY(-2px); box-shadow:0 0 32px rgba(162,92,255,0.8); }
+  .menu-btn { display:none; background:none; border:none; color:var(--text); font-size:1.6rem; cursor:pointer; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; position:relative; padding:120px 24px 80px;
+  }
+  .hero-spiral {
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    width:min(90vw, 720px); aspect-ratio:1; z-index:-1; opacity:0.55;
+    pointer-events:none;
+  }
+  .hero-spiral .ring {
+    position:absolute; inset:0; border-radius:50%;
+    background:conic-gradient(from 0deg, transparent, var(--purple) 20%, transparent 40%, var(--magenta) 60%, transparent 80%, var(--purple));
+    -webkit-mask:radial-gradient(circle, transparent 30%, #000 31%);
+            mask:radial-gradient(circle, transparent 30%, #000 31%);
+    filter:blur(1px);
+    animation:spin 18s linear infinite;
+  }
+  .hero-spiral .ring:nth-child(2){ inset:12%; animation-duration:12s; animation-direction:reverse; opacity:.8;}
+  .hero-spiral .ring:nth-child(3){ inset:26%; animation-duration:8s; opacity:.7;}
+  .hero-spiral .ring:nth-child(4){ inset:40%; animation-duration:5s; animation-direction:reverse; opacity:.6;}
+
+  .badge {
+    display:inline-flex; align-items:center; gap:8px;
+    padding:8px 18px; border-radius:100px; margin-bottom:28px;
+    background:var(--card); border:1px solid var(--card-brd);
+    font-size:0.85rem; color:var(--purple-3); font-weight:600;
+    animation:pulse 3s ease-in-out infinite;
+  }
+  .badge .dot { width:8px; height:8px; border-radius:50%; background:var(--magenta); box-shadow:0 0 10px var(--magenta); }
+  .hero h1 {
+    font-size:clamp(2.6rem, 7vw, 5.2rem); line-height:1.02; font-weight:800; max-width:14ch;
+    background:linear-gradient(180deg, #fff 30%, var(--purple-3));
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+    text-shadow:0 0 60px rgba(162,92,255,0.35);
+  }
+  .hero h1 .hl {
+    background:linear-gradient(135deg, var(--purple-2), var(--magenta));
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .hero p.sub {
+    margin-top:26px; font-size:clamp(1.05rem, 2.2vw, 1.35rem); color:var(--muted);
+    max-width:56ch;
+  }
+  .hero-btns { display:flex; gap:16px; margin-top:42px; flex-wrap:wrap; justify-content:center; }
+  .btn {
+    padding:16px 34px; border-radius:100px; font-weight:700; font-size:1.05rem;
+    cursor:pointer; border:none; transition:transform .2s, box-shadow .2s;
+    display:inline-flex; align-items:center; gap:10px;
+  }
+  .btn-primary {
+    background:linear-gradient(135deg, var(--purple), var(--magenta));
+    color:#fff; box-shadow:0 8px 30px rgba(162,92,255,0.5);
+  }
+  .btn-primary:hover { transform:translateY(-3px) scale(1.02); box-shadow:0 12px 44px rgba(162,92,255,0.75); }
+  .btn-ghost { background:var(--card); border:1px solid var(--card-brd); color:var(--text); }
+  .btn-ghost:hover { transform:translateY(-3px); border-color:var(--purple-2); }
+  .hero-stats { display:flex; gap:40px; margin-top:60px; flex-wrap:wrap; justify-content:center; }
+  .stat { text-align:center; }
+  .stat b { display:block; font-family:'Unbounded'; font-size:2rem; color:var(--purple-2); }
+  .stat span { font-size:0.85rem; color:var(--muted); }
+
+  /* ---------- Sections ---------- */
+  section { position:relative; padding:100px 0; }
+  .eyebrow {
+    text-transform:uppercase; letter-spacing:3px; font-size:0.8rem; font-weight:700;
+    color:var(--magenta); margin-bottom:14px; display:block;
+  }
+  .section-title { font-size:clamp(2rem, 4.5vw, 3.2rem); font-weight:800; max-width:18ch; }
+  .section-lead { color:var(--muted); font-size:1.1rem; max-width:60ch; margin-top:18px; }
+  .center { text-align:center; margin:0 auto; }
+  .center .section-title, .center .section-lead { margin-left:auto; margin-right:auto; }
+
+  /* Módulos */
+  .grid { display:grid; gap:22px; margin-top:56px; }
+  .grid.cols-3 { grid-template-columns:repeat(3, 1fr); }
+  .grid.cols-2 { grid-template-columns:repeat(2, 1fr); }
+  .card {
+    background:var(--card); border:1px solid var(--card-brd); border-radius:22px;
+    padding:32px 28px; transition:transform .25s, border-color .25s, box-shadow .25s;
+    position:relative; overflow:hidden;
+  }
+  .card::before {
+    content:''; position:absolute; top:-40%; right:-40%; width:80%; height:80%;
+    background:radial-gradient(circle, rgba(162,92,255,0.2), transparent 70%);
+    opacity:0; transition:opacity .3s;
+  }
+  .card:hover { transform:translateY(-6px); border-color:var(--purple-2); box-shadow:0 20px 50px rgba(139,61,255,0.2); }
+  .card:hover::before { opacity:1; }
+  .card .num {
+    font-family:'Unbounded'; font-size:1rem; color:var(--magenta);
+    border:1px solid var(--card-brd); width:44px; height:44px; border-radius:12px;
+    display:flex; align-items:center; justify-content:center; margin-bottom:20px;
+    background:rgba(232,59,208,0.08);
+  }
+  .card h3 { font-size:1.25rem; margin-bottom:10px; }
+  .card p { color:var(--muted); font-size:0.97rem; }
+
+  /* Sobre */
+  .about { display:grid; grid-template-columns:0.9fr 1.1fr; gap:60px; align-items:center; }
+  .about-visual {
+    aspect-ratio:1; border-radius:28px; position:relative; overflow:hidden;
+    border:1px solid var(--card-brd);
+    background:radial-gradient(circle at 50% 40%, var(--bg-2), var(--bg));
+    display:flex; align-items:center; justify-content:center;
+  }
+  .about-visual .big-spiral {
+    width:85%; aspect-ratio:1; border-radius:50%;
+    background:repeating-conic-gradient(from 0deg, var(--purple) 0deg 12deg, transparent 12deg 24deg, var(--magenta) 24deg 36deg, transparent 36deg 48deg);
+    -webkit-mask:radial-gradient(circle, transparent 8%, #000 9%, #000 90%, transparent 91%);
+            mask:radial-gradient(circle, transparent 8%, #000 9%, #000 90%, transparent 91%);
+    animation:spin 26s linear infinite;
+    filter:blur(0.4px) drop-shadow(0 0 30px var(--glow));
+  }
+  .about-visual .eye {
+    position:absolute; font-size:3rem; animation:pulse 2.5s ease-in-out infinite;
+  }
+  .about li { list-style:none; display:flex; gap:14px; margin-top:18px; color:var(--muted); }
+  .about li .chk {
+    flex-shrink:0; width:26px; height:26px; border-radius:50%;
+    background:linear-gradient(135deg, var(--purple), var(--magenta));
+    display:flex; align-items:center; justify-content:center; font-size:0.8rem; color:#fff; font-weight:700;
+    box-shadow:0 0 14px rgba(162,92,255,0.5);
+  }
+
+  /* Depoimentos */
+  .testi { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:56px; }
+  .testi .card p.quote { color:var(--text); font-size:1.02rem; font-style:italic; margin-bottom:22px; }
+  .testi .who { display:flex; align-items:center; gap:14px; }
+  .testi .avatar {
+    width:46px; height:46px; border-radius:50%; flex-shrink:0;
+    background:linear-gradient(135deg, var(--purple), var(--magenta));
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-family:'Unbounded';
+  }
+  .testi .who b { display:block; font-size:0.95rem; }
+  .testi .who span { font-size:0.82rem; color:var(--muted); }
+  .stars { color:#ffcf4d; letter-spacing:2px; margin-bottom:14px; }
+
+  /* Preço */
+  .pricing { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:56px; align-items:stretch; }
+  .plan {
+    background:var(--card); border:1px solid var(--card-brd); border-radius:24px;
+    padding:38px 30px; display:flex; flex-direction:column; position:relative;
+  }
+  .plan.featured {
+    border-color:var(--purple-2);
+    background:linear-gradient(180deg, rgba(139,61,255,0.14), rgba(232,59,208,0.06));
+    box-shadow:0 0 50px rgba(139,61,255,0.3); transform:scale(1.04);
+  }
+  .plan .tag {
+    position:absolute; top:-14px; left:50%; transform:translateX(-50%);
+    background:linear-gradient(135deg, var(--purple), var(--magenta)); color:#fff;
+    padding:6px 18px; border-radius:100px; font-size:0.75rem; font-weight:700; letter-spacing:1px;
+    box-shadow:0 0 20px rgba(162,92,255,0.6);
+  }
+  .plan h3 { font-size:1.35rem; margin-bottom:6px; }
+  .plan .price { font-family:'Unbounded'; font-size:2.6rem; margin:14px 0 4px; }
+  .plan .price small { font-size:1rem; color:var(--muted); font-family:'Sora'; }
+  .plan .old { color:var(--muted); text-decoration:line-through; font-size:0.95rem; }
+  .plan ul { list-style:none; margin:26px 0; flex:1; }
+  .plan ul li { padding:9px 0; color:var(--muted); display:flex; gap:10px; border-bottom:1px solid rgba(178,107,255,0.08); }
+  .plan ul li::before { content:'✦'; color:var(--magenta); }
+
+  /* FAQ */
+  .faq { max-width:760px; margin:56px auto 0; }
+  .faq-item { border:1px solid var(--card-brd); border-radius:16px; margin-bottom:14px; background:var(--card); overflow:hidden; }
+  .faq-q {
+    width:100%; text-align:left; background:none; border:none; color:var(--text);
+    padding:22px 26px; font-size:1.05rem; font-weight:600; cursor:pointer;
+    display:flex; justify-content:space-between; align-items:center; gap:16px; font-family:'Sora';
+  }
+  .faq-q .ic { transition:transform .3s; color:var(--magenta); font-size:1.4rem; flex-shrink:0; }
+  .faq-item.open .faq-q .ic { transform:rotate(45deg); }
+  .faq-a { max-height:0; overflow:hidden; transition:max-height .35s ease; color:var(--muted); padding:0 26px; }
+  .faq-item.open .faq-a { max-height:300px; padding-bottom:24px; }
+
+  /* CTA final */
+  .final-cta {
+    text-align:center; border-radius:32px; padding:80px 30px; margin:0 24px 40px;
+    max-width:var(--max);
+    background:
+      radial-gradient(circle at 50% 0%, rgba(232,59,208,0.25), transparent 60%),
+      linear-gradient(180deg, rgba(139,61,255,0.12), rgba(8,4,15,0.4));
+    border:1px solid var(--purple-2);
+    position:relative; overflow:hidden;
+  }
+  .final-cta::after {
+    content:''; position:absolute; inset:0; z-index:-1;
+    background:conic-gradient(from 0deg, transparent, rgba(162,92,255,0.15), transparent);
+    animation:spin 20s linear infinite;
+  }
+  .final-cta.wrap { margin-left:auto; margin-right:auto; }
+  .final-cta h2 { font-size:clamp(2rem,5vw,3.4rem); font-weight:800; max-width:20ch; margin:0 auto; }
+  .final-cta p { color:var(--muted); margin:18px auto 34px; max-width:50ch; font-size:1.1rem; }
+
+  /* Footer */
+  footer { border-top:1px solid var(--card-brd); padding:50px 0 40px; margin-top:60px; }
+  .foot { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:24px; }
+  .foot .brand { font-size:1.1rem; }
+  .foot nav { display:flex; gap:24px; }
+  .foot nav a { color:var(--muted); font-size:0.9rem; transition:color .2s; }
+  .foot nav a:hover { color:var(--text); }
+  .foot-note { text-align:center; color:var(--muted); font-size:0.82rem; margin-top:34px; opacity:.7; }
+
+  /* Reveal on scroll */
+  .reveal { opacity:0; transform:translateY(30px); transition:opacity .7s, transform .7s; }
+  .reveal.show { opacity:1; transform:none; }
+
+  @keyframes spin { to { transform:rotate(360deg); } }
+  @keyframes pulse { 0%,100%{ opacity:1; transform:scale(1);} 50%{ opacity:.7; transform:scale(1.05);} }
+
+  @media (max-width:900px){
+    .grid.cols-3, .testi, .pricing { grid-template-columns:1fr; }
+    .about { grid-template-columns:1fr; gap:40px; }
+    .plan.featured { transform:none; }
+    nav.links { display:none; }
+    .menu-btn { display:block; }
+    nav.links.open {
+      display:flex; position:absolute; top:70px; left:0; right:0; flex-direction:column;
+      background:var(--bg-2); padding:24px; border-bottom:1px solid var(--card-brd); gap:18px;
+    }
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{ animation:none !important; scroll-behavior:auto; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="vortex"></canvas>
+<div class="bg-glow"></div>
+
+<!-- NAV -->
+<header>
+  <div class="wrap nav">
+    <a href="#topo" class="brand"><span class="spiral-mini"></span> Rodrigo Chung</a>
+    <nav class="links" id="navlinks">
+      <a href="#curso">O Curso</a>
+      <a href="#modulos">Módulos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#preco">Investimento</a>
+      <a href="#inscricao" class="nav-cta">Quero entrar 🌀</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="topo">
+  <div class="hero-spiral" aria-hidden="true">
+    <div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div>
+  </div>
+  <span class="badge"><span class="dot"></span> Turma aberta • Vagas limitadas</span>
+  <h1>Entre no <span class="hl">redemoinho</span> e domine a mente</h1>
+  <p class="sub">O método de hipnose do <b>Rodrigo Chung</b> que já transformou centenas de pessoas. Aprenda a induzir transe, reprogramar crenças e mudar vidas — a sua primeiro.</p>
+  <div class="hero-btns">
+    <a href="#inscricao" class="btn btn-primary">Começar agora 🌀</a>
+    <a href="#curso" class="btn btn-ghost">Como funciona</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><b>+500</b><span>Alunos hipnotizados</span></div>
+    <div class="stat"><b>4.9★</b><span>Avaliação média</span></div>
+    <div class="stat"><b>12</b><span>Módulos práticos</span></div>
+    <div class="stat"><b>∞</b><span>Acesso vitalício</span></div>
+  </div>
+</section>
+
+<!-- O CURSO -->
+<section id="curso">
+  <div class="wrap center">
+    <span class="eyebrow reveal">O método</span>
+    <h2 class="section-title reveal">Hipnose de verdade, do zero ao transe profundo</h2>
+    <p class="section-lead reveal">Esquece truque de palco e mágica barata. Aqui você aprende a técnica real, passo a passo, com prática guiada em cada aula. No fim, você induz, aprofunda e conduz uma sessão completa com confiança.</p>
+    <div class="grid cols-3">
+      <div class="card reveal">
+        <div class="num">🧠</div>
+        <h3>Fundamentos da mente</h3>
+        <p>Entenda como o consciente e o inconsciente funcionam — a base pra qualquer indução dar certo.</p>
+      </div>
+      <div class="card reveal">
+        <div class="num">🌀</div>
+        <h3>Técnicas de indução</h3>
+        <p>Do redemoinho clássico às induções rápidas. Você vai saber levar alguém ao transe em minutos.</p>
+      </div>
+      <div class="card reveal">
+        <div class="num">✨</div>
+        <h3>Transformação real</h3>
+        <p>Reprograme crenças limitantes, medos e hábitos — na prática, com scripts prontos pra aplicar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MÓDULOS -->
+<section id="modulos">
+  <div class="wrap center">
+    <span class="eyebrow reveal">O que você vai dominar</span>
+    <h2 class="section-title reveal">12 módulos que te levam de curioso a hipnólogo</h2>
+    <div class="grid cols-3">
+      <div class="card reveal"><div class="num">01</div><h3>A mente hipnótica</h3><p>Como o cérebro entra em transe e por que todo mundo pode ser hipnotizado.</p></div>
+      <div class="card reveal"><div class="num">02</div><h3>Rapport instantâneo</h3><p>Crie conexão e confiança em segundos — o alicerce da sugestão.</p></div>
+      <div class="card reveal"><div class="num">03</div><h3>A indução do redemoinho</h3><p>A técnica assinatura do Rodrigo pra levar alguém ao transe olhando no fundo da mente.</p></div>
+      <div class="card reveal"><div class="num">04</div><h3>Induções rápidas</h3><p>Hipnose em segundos, tipo palco — mas com propósito terapêutico.</p></div>
+      <div class="card reveal"><div class="num">05</div><h3>Aprofundamento</h3><p>Leve o transe do leve ao sonambúlico com segurança e controle total.</p></div>
+      <div class="card reveal"><div class="num">06</div><h3>Sugestões que colam</h3><p>A linguagem que o inconsciente aceita e transforma em mudança real.</p></div>
+      <div class="card reveal"><div class="num">07</div><h3>Regressão</h3><p>Volte à raiz de um medo ou trauma e ressignifique com cuidado.</p></div>
+      <div class="card reveal"><div class="num">08</div><h3>Auto-hipnose</h3><p>Aplique tudo em você mesmo — foco, calma e reprogramação diária.</p></div>
+      <div class="card reveal"><div class="num">09</div><h3>Sessão completa</h3><p>Do primeiro "oi" ao despertar: conduza uma sessão inteira do começo ao fim.</p></div>
+      <div class="card reveal"><div class="num">10</div><h3>Ética e segurança</h3><p>Como hipnotizar com responsabilidade e proteger quem confia em você.</p></div>
+      <div class="card reveal"><div class="num">11</div><h3>Hipnose no palco</h3><p>Quer o show? Aprenda a apresentar e encantar uma plateia.</p></div>
+      <div class="card reveal"><div class="num">12</div><h3>Viver de hipnose</h3><p>Monte seu atendimento, precifique e conquiste seus primeiros clientes.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="wrap about">
+    <div class="about-visual reveal" aria-hidden="true">
+      <div class="big-spiral"></div>
+      <div class="eye">👁️</div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Quem é o mestre</span>
+      <h2 class="section-title">Rodrigo Chung</h2>
+      <p class="section-lead">Hipnólogo, mentor e a mente por trás do método do redemoinho. Anos estudando a fundo o poder do transe e ensinando pessoas comuns a fazerem o que parecia impossível: mudar a própria mente — e a dos outros.</p>
+      <ul>
+        <li><span class="chk">✓</span> Método próprio, testado com centenas de alunos</li>
+        <li><span class="chk">✓</span> Aulas 100% práticas, sem enrolação teórica</li>
+        <li><span class="chk">✓</span> Do iniciante total ao profissional que atende</li>
+        <li><span class="chk">✓</span> Comunidade e suporte pra você nunca travar</li>
+      </ul>
+      <a href="#inscricao" class="btn btn-primary" style="margin-top:34px;">Aprender com o Rodrigo 🌀</a>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="depoimentos">
+  <div class="wrap center">
+    <span class="eyebrow reveal">Prova viva</span>
+    <h2 class="section-title reveal">Quem entrou no redemoinho não sai igual</h2>
+    <div class="testi">
+      <div class="card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Nunca imaginei que conseguiria hipnotizar alguém. Na terceira aula eu já tava induzindo transe no meu irmão. Surreal."</p>
+        <div class="who"><div class="avatar">ML</div><div><b>Marina L.</b><span>Aluna da turma 3</span></div></div>
+      </div>
+      <div class="card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"O Rodrigo ensina de um jeito que parece mágica, mas é técnica pura. Hoje eu atendo e cobro pelas sessões. Mudou minha vida."</p>
+        <div class="who"><div class="avatar">JP</div><div><b>João Pedro</b><span>Hoje hipnólogo</span></div></div>
+      </div>
+      <div class="card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Fiz pela auto-hipnose, pra ansiedade. Saí sabendo controlar minha própria mente. Melhor investimento que já fiz."</p>
+        <div class="who"><div class="avatar">CS</div><div><b>Camila S.</b><span>Aluna da turma 2</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PREÇO -->
+<section id="preco">
+  <div class="wrap center">
+    <span class="eyebrow reveal">Investimento</span>
+    <h2 class="section-title reveal">Escolha como quer entrar no transe</h2>
+    <p class="section-lead reveal">Acesso vitalício, garantia de 7 dias e suporte direto. Sem pegadinha.</p>
+    <div class="pricing">
+      <div class="plan reveal">
+        <h3>Iniciante</h3>
+        <div class="old">De R$ 497</div>
+        <div class="price">R$ 297<small></small></div>
+        <ul>
+          <li>Os 12 módulos completos</li>
+          <li>Acesso vitalício</li>
+          <li>Certificado de conclusão</li>
+          <li>Comunidade de alunos</li>
+        </ul>
+        <a href="#inscricao" class="btn btn-ghost">Quero começar</a>
+      </div>
+      <div class="plan featured reveal">
+        <span class="tag">MAIS ESCOLHIDO 🌀</span>
+        <h3>Hipnólogo PRO</h3>
+        <div class="old">De R$ 997</div>
+        <div class="price">R$ 597<small></small></div>
+        <ul>
+          <li>Tudo do plano Iniciante</li>
+          <li>Scripts prontos pra atender</li>
+          <li>Módulo "Viver de Hipnose"</li>
+          <li>Mentorias em grupo ao vivo</li>
+          <li>Suporte prioritário</li>
+        </ul>
+        <a href="#inscricao" class="btn btn-primary">Entrar agora 🌀</a>
+      </div>
+      <div class="plan reveal">
+        <h3>Mentoria VIP</h3>
+        <div class="old">De R$ 2.997</div>
+        <div class="price">R$ 1.997<small></small></div>
+        <ul>
+          <li>Tudo do plano PRO</li>
+          <li>Acompanhamento 1-a-1 com o Rodrigo</li>
+          <li>Análise das suas sessões</li>
+          <li>Grupo fechado VIP</li>
+        </ul>
+        <a href="#inscricao" class="btn btn-ghost">Falar com o time</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap center">
+    <span class="eyebrow reveal">Dúvidas</span>
+    <h2 class="section-title reveal">Antes de mergulhar</h2>
+    <div class="faq">
+      <div class="faq-item reveal"><button class="faq-q">Preciso ter experiência com hipnose? <span class="ic">+</span></button><div class="faq-a"><p>Não. O curso começa do absoluto zero e te leva até o nível profissional, passo a passo.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">Hipnose é perigoso? <span class="ic">+</span></button><div class="faq-a"><p>Quando feita com técnica e ética — que é exatamente o que você aprende aqui — é totalmente segura. Um módulo inteiro é dedicado a isso.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">Por quanto tempo tenho acesso? <span class="ic">+</span></button><div class="faq-a"><p>Acesso vitalício. Comprou, é seu pra sempre, com todas as atualizações futuras.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">E se eu não gostar? <span class="ic">+</span></button><div class="faq-a"><p>Você tem 7 dias de garantia incondicional. Não curtiu, devolvemos 100% do valor.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">Consigo mesmo hipnotizar alguém no fim? <span class="ic">+</span></button><div class="faq-a"><p>Sim. O curso é prático do início ao fim — você pratica em cada módulo e sai conduzindo sessões completas.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section style="padding-top:40px;">
+  <div class="final-cta wrap" id="inscricao">
+    <span class="eyebrow" style="color:var(--purple-3)">Sua transformação começa agora</span>
+    <h2>Olhe fundo. Respire. E entre no redemoinho.</h2>
+    <p>Vagas limitadas nesta turma. Garanta seu acesso e comece a dominar a mente hoje mesmo.</p>
+    <form class="hero-btns" style="justify-content:center;" onsubmit="return inscrever(event)">
+      <input type="email" id="emailInput" required placeholder="Seu melhor e-mail"
+        style="padding:16px 24px; border-radius:100px; border:1px solid var(--card-brd); background:rgba(255,255,255,0.04); color:var(--text); font-size:1rem; min-width:280px; outline:none;" />
+      <button type="submit" class="btn btn-primary">Quero minha vaga 🌀</button>
+    </form>
+    <p id="formMsg" style="margin-top:18px; min-height:24px; color:var(--purple-3);"></p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="#topo" class="brand"><span class="spiral-mini"></span> Rodrigo Chung</a>
+      <nav>
+        <a href="#curso">O Curso</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#preco">Investimento</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+    <p class="foot-note">© 2026 Rodrigo Chung — Curso de Hipnose. Todos os direitos reservados.<br>Resultados variam de pessoa para pessoa. Este site é material de divulgação.</p>
+  </div>
+</footer>
+
+<script>
+  /* ---------- Menu mobile ---------- */
+  const menuBtn = document.getElementById('menuBtn');
+  const navlinks = document.getElementById('navlinks');
+  menuBtn.addEventListener('click', () => navlinks.classList.toggle('open'));
+  navlinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navlinks.classList.remove('open')));
+
+  /* ---------- FAQ accordion ---------- */
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => q.parentElement.classList.toggle('open'));
+  });
+
+  /* ---------- Reveal on scroll ---------- */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
+  }, { threshold:0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* ---------- Form (demo) ---------- */
+  function inscrever(e){
+    e.preventDefault();
+    const email = document.getElementById('emailInput').value;
+    document.getElementById('formMsg').textContent = '🌀 Boa! Sua vaga foi reservada para ' + email + '. Em breve o time do Rodrigo entra em contato.';
+    e.target.reset();
+    return false;
+  }
+
+  /* ---------- Redemoinho hipnótico (canvas) ---------- */
+  const canvas = document.getElementById('vortex');
+  const ctx = canvas.getContext('2d');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w, h, cx, cy, t = 0;
+  function resize(){
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+    cx = w/2; cy = h/2;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    const arms = 6;
+    const maxR = Math.hypot(w,h);
+    for (let a = 0; a < arms; a++){
+      ctx.beginPath();
+      for (let i = 0; i < 220; i++){
+        const prog = i/220;
+        const r = prog * maxR;
+        const angle = prog * 7 + t + (a * (Math.PI*2/arms));
+        const x = cx + Math.cos(angle) * r;
+        const y = cy + Math.sin(angle) * r;
+        if (i === 0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+      }
+      const hue = 275 + Math.sin(t + a) * 25;
+      ctx.strokeStyle = `hsla(${hue}, 90%, 62%, 0.10)`;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+    t += reduced ? 0 : 0.0016;
+    requestAnimationFrame(draw);
+  }
+  draw();
+</script>
+</body>
+</html>
